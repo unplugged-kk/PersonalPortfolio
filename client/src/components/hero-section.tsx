@@ -32,7 +32,7 @@ const HeroSection = () => {
                 DevOps Specialist • Cloud Architecture Expert
               </h2>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                With <strong>10+ years of expertise</strong> in designing DevOps platforms, cloud infrastructure, and automation systems across Travel, ERP, and CRM industries. Currently leading platform engineering initiatives at <strong>Maersk</strong>.
+                With <strong>11+ years of expertise</strong> in designing DevOps platforms, cloud infrastructure, and automation systems across Travel, ERP, and CRM industries. Currently leading platform engineering initiatives at <strong>Maersk</strong>.
               </p>
             </div>
             
@@ -73,7 +73,9 @@ const HeroSection = () => {
           
           <div className="lg:w-1/2 flex justify-center lg:justify-end animate-fade-in">
             <div className="relative">
-              <div className="w-80 h-80 bg-gradient-to-br from-primary/80 to-primary rounded-full flex items-center justify-center text-white text-6xl shadow-2xl">
+              {/* Placeholder for profile photo - replace with your actual photo */}
+              <div className="w-80 h-80 bg-gradient-to-br from-primary/80 to-primary rounded-full flex items-center justify-center text-white text-6xl shadow-2xl overflow-hidden">
+                {/* You can replace this with: <img src="/path-to-your-photo.jpg" alt="Kishore Kumar Behera" className="w-full h-full object-cover" /> */}
                 <User />
               </div>
               <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center text-white text-2xl animate-bounce-slow">

@@ -121,7 +121,7 @@ const AchievementsSection = () => {
                 <p className="text-primary-foreground/80">Cost Savings Through Right-sizing</p>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">10+</div>
+                <div className="text-4xl font-bold mb-2">11+</div>
                 <p className="text-primary-foreground/80">Years of DevOps Expertise</p>
               </div>
             </div>

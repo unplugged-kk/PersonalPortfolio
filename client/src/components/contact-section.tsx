@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Mail, Phone, MapPin, Linkedin, Github, Send } from "lucide-react";
+import emailjs from '@emailjs/browser';
 
 const contactFormSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -37,14 +38,54 @@ const ContactSection = () => {
     setIsSubmitting(true);
     
     try {
-      // TODO: Replace with actual form submission service like Formspree or EmailJS
-      // For GitHub Pages compatibility, use a service like:
-      // - Formspree: https://formspree.io/
-      // - EmailJS: https://www.emailjs.com/
-      // - Netlify Forms (if migrating to Netlify)
+      // EmailJS configuration - you'll need to set up your EmailJS account
+      // and replace these with your actual service ID, template ID, and public key
+      const emailJSConfig = {
+        serviceId: process.env.VITE_EMAILJS_SERVICE_ID || 'your_service_id',
+        templateId: process.env.VITE_EMAILJS_TEMPLATE_ID || 'your_template_id',
+        publicKey: process.env.VITE_EMAILJS_PUBLIC_KEY || 'your_public_key'
+      };
       
-      // Simulate form submission for now
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Check if EmailJS is configured
+      if (emailJSConfig.serviceId === 'your_service_id' || 
+          emailJSConfig.templateId === 'your_template_id' || 
+          emailJSConfig.publicKey === 'your_public_key') {
+        
+        // Fallback: Open email client with pre-filled data
+        const subject = encodeURIComponent(data.subject);
+        const body = encodeURIComponent(
+          `Name: ${data.firstName} ${data.lastName}\n` +
+          `Email: ${data.email}\n\n` +
+          `Message:\n${data.message}`
+        );
+        const mailtoUrl = `mailto:kishore.kumar.behera@protonmail.com?subject=${subject}&body=${body}`;
+        
+        window.open(mailtoUrl, '_blank');
+        
+        toast({
+          title: "Email Client Opened",
+          description: "Your email client has been opened with the message pre-filled. Please send the email from there.",
+        });
+        
+        reset();
+        return;
+      }
+      
+      // Send email using EmailJS
+      const templateParams = {
+        from_name: `${data.firstName} ${data.lastName}`,
+        from_email: data.email,
+        subject: data.subject,
+        message: data.message,
+        to_email: 'kishore.kumar.behera@protonmail.com'
+      };
+      
+      await emailjs.send(
+        emailJSConfig.serviceId,
+        emailJSConfig.templateId,
+        templateParams,
+        emailJSConfig.publicKey
+      );
       
       toast({
         title: "Message Sent!",
@@ -53,9 +94,22 @@ const ContactSection = () => {
       
       reset();
     } catch (error) {
+      console.error('EmailJS Error:', error);
+      
+      // Fallback: Open email client
+      const subject = encodeURIComponent(data.subject);
+      const body = encodeURIComponent(
+        `Name: ${data.firstName} ${data.lastName}\n` +
+        `Email: ${data.email}\n\n` +
+        `Message:\n${data.message}`
+      );
+      const mailtoUrl = `mailto:kishore.kumar.behera@protonmail.com?subject=${subject}&body=${body}`;
+      
+      window.open(mailtoUrl, '_blank');
+      
       toast({
-        title: "Error",
-        description: "There was an error sending your message. Please try again.",
+        title: "Fallback: Email Client Opened",
+        description: "There was an issue with the contact form. Your email client has been opened instead.",
         variant: "destructive",
       });
     } finally {

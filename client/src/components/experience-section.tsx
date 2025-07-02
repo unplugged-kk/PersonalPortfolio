@@ -10,13 +10,15 @@ const ExperienceSection = () => {
       duration: "Feb 2024 - Present",
       icon: Ship,
       iconColor: "bg-primary text-primary-foreground",
-      description: "Leading the development of the Maersk Developer Platform, supporting microservices workloads on Microsoft Azure with focus on scalable, secure infrastructure solutions.",
+      description: "Leading the development of the Maersk Developer Platform, supporting microservices workloads on Microsoft Azure with focus on scalable, secure infrastructure solutions and automation frameworks.",
       responsibilities: [
-        "Infrastructure Design & Implementation",
-        "Terraform & Crossplane Development",
-        "Technical Leadership & Mentorship"
+        "Cloud-native control plane development with Crossplane",
+        "Custom CRDs and Azure resource compositions",
+        "GitOps implementation with Flux CD",
+        "Technical leadership of 5-person team",
+        "Monitoring tools deployment (Komoplane, Helm Dashboard)"
       ],
-      technologies: ["Azure", "Kubernetes", "Crossplane", "Flux CD", "Go"]
+      technologies: ["Azure", "AKS", "Crossplane", "Flux CD", "Go", "Terraform", "HashiCorp Vault", "HashiCorp Boundary", "Istio", "Prometheus", "Grafana"]
     },
     {
       title: "Senior Member (Technical Staff)",

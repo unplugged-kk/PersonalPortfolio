@@ -23,7 +23,7 @@ const SkillsSection = () => {
       icon: Code,
       color: "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400",
       badgeColor: "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300",
-      skills: ["Terraform", "Crossplane", "Ansible"]
+      skills: ["Terraform", "Crossplane", "Ansible", "HashiCorp Vault", "HashiCorp Boundary"]
     },
     {
       title: "CI/CD & GitOps",
@@ -33,11 +33,11 @@ const SkillsSection = () => {
       skills: ["GitHub Actions", "Flux CD", "ArgoCD", "Spinnaker"]
     },
     {
-      title: "Monitoring",
+      title: "Monitoring & Observability",
       icon: BarChart3,
       color: "bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400",
       badgeColor: "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300",
-      skills: ["Prometheus", "Grafana", "Nagios"]
+      skills: ["Prometheus", "Grafana", "Komoplane", "Helm Dashboard", "Capacitor UI"]
     },
     {
       title: "Programming",
