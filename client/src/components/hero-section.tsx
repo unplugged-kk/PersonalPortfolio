@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Mail, Download, MapPin, Linkedin, Github, User, Cloud } from "lucide-react";
+import profilePhoto from "/images/profile-photo.jpg";
 
 const HeroSection = () => {
   const scrollToContact = () => {
@@ -75,7 +76,7 @@ const HeroSection = () => {
             <div className="relative">
               <div className="w-80 h-80 bg-gradient-to-br from-primary/80 to-primary rounded-full flex items-center justify-center text-white text-6xl shadow-2xl overflow-hidden">
                 <img 
-                  src="/images/profile-photo.jpg" 
+                  src={profilePhoto} 
                   alt="Kishore Kumar Behera" 
                   className="w-full h-full object-cover"
                   onError={(e) => {
