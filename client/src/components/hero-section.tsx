@@ -73,10 +73,19 @@ const HeroSection = () => {
           
           <div className="lg:w-1/2 flex justify-center lg:justify-end animate-fade-in">
             <div className="relative">
-              {/* Placeholder for profile photo - replace with your actual photo */}
               <div className="w-80 h-80 bg-gradient-to-br from-primary/80 to-primary rounded-full flex items-center justify-center text-white text-6xl shadow-2xl overflow-hidden">
-                {/* You can replace this with: <img src="/path-to-your-photo.jpg" alt="Kishore Kumar Behera" className="w-full h-full object-cover" /> */}
-                <User />
+                <img 
+                  src="/images/profile-photo.jpg" 
+                  alt="Kishore Kumar Behera" 
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    // Fallback to icon if image not found
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    target.nextElementSibling?.classList.remove('hidden');
+                  }}
+                />
+                <User className="hidden" />
               </div>
               <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center text-white text-2xl animate-bounce-slow">
                 <Cloud />

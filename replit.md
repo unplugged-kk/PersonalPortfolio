@@ -93,10 +93,23 @@ This is a full-stack web application serving as a professional portfolio for Kis
 - **Database**: Serverless PostgreSQL on Neon Database
 - **Build Artifacts**: Optimized bundles with external package handling
 
+## Recent Changes
+
+### July 02, 2025 - Portfolio Enhancement
+- Updated experience to reflect 11+ years of DevOps expertise
+- Enhanced Maersk role with current technologies:
+  - Added Crossplane, HashiCorp Vault/Boundary
+  - Included Komoplane, Helm Dashboard, Capacitor UI
+  - Added service mesh and observability tools
+- Implemented EmailJS integration for contact form functionality
+- Added fallback email client method for GitHub Pages compatibility
+- Prepared profile photo integration system
+- Created deployment guides for GitHub Pages
+- Enhanced skills section with monitoring and observability tools
+
 ## Changelog
 
-Changelog:
-- July 02, 2025. Initial setup
+- July 02, 2025. Initial setup and portfolio enhancement
 
 ## User Preferences
 
