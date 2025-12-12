@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Mail, Download, MapPin, Linkedin, Github, User, Cloud } from "lucide-react";
+import { Mail, Download, MapPin, Linkedin, Globe, User, Cloud } from "lucide-react";
 import profilePhoto from "/images/profile-photo.jpg";
 
 const HeroSection = () => {
@@ -12,8 +12,7 @@ const HeroSection = () => {
   };
 
   const handleDownloadResume = () => {
-    // TODO: Replace with actual resume file path for GitHub Pages
-    alert("Please contact me directly for my latest resume.");
+    window.open("https://kishorekumar.cloud", "_blank");
   };
 
   return (
@@ -22,29 +21,29 @@ const HeroSection = () => {
         <div className="flex flex-col lg:flex-row items-center justify-between">
           <div className="lg:w-1/2 mb-10 lg:mb-0 animate-slide-up">
             <div className="mb-6">
-              <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary hover:bg-primary/20">
+              <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary hover:bg-primary/20" data-testid="badge-availability">
                 Available for New Opportunities
               </Badge>
-              <h1 className="text-4xl lg:text-6xl font-bold mb-4 leading-tight">
-                Senior Platform{" "}
-                <span className="text-primary">Engineer</span>
+              <h1 className="text-4xl lg:text-6xl font-bold mb-4 leading-tight" data-testid="text-name">
+                Kishore Kumar{" "}
+                <span className="text-primary">Behera</span>
               </h1>
-              <h2 className="text-xl lg:text-2xl text-muted-foreground mb-6">
-                DevOps Specialist • Cloud Architecture Expert
+              <h2 className="text-xl lg:text-2xl text-muted-foreground mb-6" data-testid="text-title">
+                Senior Platform Engineer • DevOps Specialist • Cloud Architect
               </h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                With <strong>11+ years of expertise</strong> in designing DevOps platforms, cloud infrastructure, and automation systems across Travel, ERP, and CRM industries. Currently leading platform engineering initiatives at <strong>Maersk</strong>.
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed" data-testid="text-summary">
+                Result-driven Engineer and Inspirational Leader with <strong>11+ years of expertise</strong> in designing DevOps platforms, deploying application code, optimizing automation systems, and monitoring cloud infrastructure across Travel, ERP, Cloud, and CRM industries. Currently leading platform engineering at <strong>A.P. Moller - Maersk</strong>.
               </p>
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button onClick={scrollToContact} size="lg" className="group">
+              <Button onClick={scrollToContact} size="lg" className="group" data-testid="button-contact">
                 <Mail className="mr-2 h-4 w-4" />
                 Get In Touch
               </Button>
-              <Button variant="outline" onClick={handleDownloadResume} size="lg">
-                <Download className="mr-2 h-4 w-4" />
-                Download Resume
+              <Button variant="outline" onClick={handleDownloadResume} size="lg" data-testid="button-website">
+                <Globe className="mr-2 h-4 w-4" />
+                Visit Website
               </Button>
             </div>
             
@@ -54,20 +53,22 @@ const HeroSection = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary text-2xl transition-colors"
+                data-testid="link-linkedin"
               >
                 <Linkedin />
               </a>
               <a
-                href="#"
+                href="https://kishorekumar.cloud"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary text-2xl transition-colors"
+                data-testid="link-website"
               >
-                <Github />
+                <Globe />
               </a>
-              <div className="flex items-center text-muted-foreground">
+              <div className="flex items-center text-muted-foreground" data-testid="text-location">
                 <MapPin className="mr-2 h-4 w-4" />
-                Bengaluru, Karnataka, India
+                Jajpur, Odisha, India
               </div>
             </div>
           </div>
@@ -79,8 +80,8 @@ const HeroSection = () => {
                   src={profilePhoto} 
                   alt="Kishore Kumar Behera" 
                   className="w-full h-full object-cover"
+                  data-testid="img-profile"
                   onError={(e) => {
-                    // Fallback to icon if image not found
                     const target = e.target as HTMLImageElement;
                     target.style.display = 'none';
                     target.nextElementSibling?.classList.remove('hidden');

@@ -1,52 +1,77 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Ship, Cloud, Database } from "lucide-react";
+import { Calendar, Ship, Cloud, Database, Server } from "lucide-react";
 
 const ExperienceSection = () => {
   const experiences = [
     {
       title: "Senior Platform Engineer",
       company: "A.P. Moller - Maersk",
-      duration: "Feb 2024 - Present",
+      duration: "January 2024 - Present",
+      location: "Remote",
       icon: Ship,
       iconColor: "bg-primary text-primary-foreground",
-      description: "Leading the development of the Maersk Developer Platform, supporting microservices workloads on Microsoft Azure with focus on scalable, secure infrastructure solutions and automation frameworks.",
+      description: "Spearheading the design and deployment of scalable, secure infrastructure on Microsoft Azure, supporting 50+ microservices workloads and aligning with enterprise cloud strategies.",
       responsibilities: [
-        "Cloud-native control plane development with Crossplane",
-        "Custom CRDs and Azure resource compositions",
-        "GitOps implementation with Flux CD",
-        "Technical leadership of 5-person team",
-        "Monitoring tools deployment (Komoplane, Helm Dashboard)"
+        "Developed 20+ Terraform modules and Crossplane CRDs, standardizing automation across teams",
+        "Integrated GitHub Actions and Flux CD pipelines, reducing manual deployment effort by 40%",
+        "Architected custom Kubernetes CRDs and Crossplane compositions for Azure self-service provisioning",
+        "Leveraged AKS, HashiCorp Vault, and Boundary to reduce manual credential handling by 80%",
+        "Implemented GitOps with Flux CD, reducing configuration drift by >90%",
+        "Deployed observability tools (Komoplane, Helm Dashboard, Capacitor UI), reducing MTTR by 35%",
+        "Served as Technical Lead for team of five, achieving 95% on-time feature delivery"
       ],
-      technologies: ["Azure", "AKS", "Crossplane", "Flux CD", "Go", "Terraform", "HashiCorp Vault", "HashiCorp Boundary", "Istio", "Prometheus", "Grafana"]
+      technologies: ["Azure", "AKS", "Crossplane", "Flux CD", "Go", "Terraform", "HashiCorp Vault", "HashiCorp Boundary", "GitHub Actions", "Prometheus", "Grafana"]
     },
     {
       title: "Senior Member (Technical Staff)",
       company: "Salesforce India Pvt Ltd",
-      duration: "Oct 2021 - Feb 2024",
+      duration: "October 2021 - December 2024",
+      location: "Bangalore",
       icon: Cloud,
       iconColor: "bg-blue-600 text-white",
-      description: "Led DevOps initiatives and cloud automation projects, contributing to Salesforce Hyperforce architecture and innovation roadmap.",
+      description: "Built CI/CD pipelines for Java microservices and Spring Boot apps with Docker/Kubernetes, reducing deployment time by ~40%.",
       responsibilities: [
-        "Kubernetes cluster management & deployment",
-        "Spinnaker pipeline development",
-        "Team leadership & mentorship"
+        "Deployed and optimized Spinnaker pipelines for Kubernetes with >95% pipeline success rate",
+        "Automated development workflows, cutting release cycles by ~30%",
+        "Implemented GitHub Actions, Helm, and Flux CD across 10+ active projects",
+        "Architected Kubernetes clusters supporting multi-team workloads",
+        "Created Grafana monitoring dashboards, reducing MTTR by 20%",
+        "Led and mentored team of 3 DevOps engineers, improving delivery by ~25%"
       ],
-      technologies: ["Kubernetes", "Spinnaker", "ArgoCD"]
+      technologies: ["Kubernetes", "Docker", "Spinnaker", "GitHub Actions", "Helm", "Flux CD", "Grafana"]
     },
     {
       title: "DevOps Engineer",
       company: "SAP Labs India",
-      duration: "Jan 2017 - Oct 2021",
+      duration: "April 2018 - October 2021",
+      location: "Bangalore",
       icon: Database,
       iconColor: "bg-yellow-600 text-white",
-      description: "Architected and deployed data center infrastructure across multiple cloud platforms including SAP Converged Cloud, Google Cloud, and Alibaba Cloud.",
+      description: "Ensured 99.9% uptime by managing OS patching, upgrades, and critical Linux server issues. Delivered 5+ full-scale Data Centre Builds across SAP Converged Cloud, AliCloud, and GCP.",
       responsibilities: [
-        "26 data center projects delivery",
-        "S/4 HANA cloud infrastructure setup",
-        "Multi-cloud platform management"
+        "Performed SLES migrations (11 → 15), reducing operational risks by 20%",
+        "Managed multi-cloud operations (GCP, Alibaba Cloud, SAP Converged Cloud)",
+        "Oversaw AliCloud services, improving storage efficiency by 25%",
+        "Built automation pipelines with Chef/Ansible, reducing deployment errors by ~40%",
+        "Provisioned dev environments across Azure, GCP, AliCloud, cutting onboarding time by ~50%"
       ],
-      technologies: ["GCP", "Alibaba Cloud", "OpenStack"]
+      technologies: ["GCP", "Alibaba Cloud", "OpenStack", "Chef", "Ansible", "Linux", "Nagios", "BMC"]
+    },
+    {
+      title: "System Engineer",
+      company: "Tech Mahindra Limited",
+      duration: "June 2014 - December 2016",
+      location: "Chandigarh",
+      icon: Server,
+      iconColor: "bg-purple-600 text-white",
+      description: "Automated and optimized UNIX and database scripts/processes, improving operational efficiency and reducing manual interventions by ~25%.",
+      responsibilities: [
+        "Led client requirement gathering and managed L2/L3 production support",
+        "Administered Linux-based firewalls and intrusion detection systems",
+        "Configured YUM, FTP, and NFS servers for automated deployments, reducing setup time by ~40%"
+      ],
+      technologies: ["Linux", "UNIX", "Shell Scripting", "Firewalls", "NFS", "FTP"]
     }
   ];
 
@@ -54,7 +79,7 @@ const ExperienceSection = () => {
     <section id="experience" className="py-20 bg-background">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4">Professional Experience</h2>
+          <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-experience-title">Professional Experience</h2>
           <p className="text-xl text-muted-foreground">
             A journey through leading technology organizations
           </p>
@@ -62,7 +87,7 @@ const ExperienceSection = () => {
         
         <div className="max-w-4xl mx-auto">
           {experiences.map((exp, index) => (
-            <div key={exp.company} className="relative mb-12">
+            <div key={exp.company} className="relative mb-12" data-testid={`card-experience-${index}`}>
               {index < experiences.length - 1 && (
                 <div className="absolute left-8 top-16 bottom-0 w-0.5 bg-border"></div>
               )}
@@ -76,6 +101,7 @@ const ExperienceSection = () => {
                       <div>
                         <h3 className="text-2xl font-bold text-primary">{exp.title}</h3>
                         <p className="text-lg font-semibold text-foreground">{exp.company}</p>
+                        <p className="text-sm text-muted-foreground">{exp.location}</p>
                       </div>
                       <div className="flex items-center text-muted-foreground mt-2 md:mt-0">
                         <Calendar className="mr-2 h-4 w-4" />
@@ -89,7 +115,7 @@ const ExperienceSection = () => {
                     
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <h4 className="font-semibold mb-3 text-primary">Key Responsibilities:</h4>
+                        <h4 className="font-semibold mb-3 text-primary">Key Achievements:</h4>
                         <ul className="space-y-2 text-sm text-muted-foreground">
                           {exp.responsibilities.map((resp) => (
                             <li key={resp} className="flex items-start">
