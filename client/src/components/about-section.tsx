@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Rocket, TrendingUp, Users, Cloud, Cog, Bot, GraduationCap } from "lucide-react";
+import { Rocket, TrendingUp, Users, Cloud, Cog, Bot, GraduationCap, DollarSign } from "lucide-react";
 
 const AboutSection = () => {
   return (
@@ -8,7 +8,7 @@ const AboutSection = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-about-title">About Me</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Result-driven Engineer and Inspirational Leader with comprehensive expertise in platform engineering, DevOps transformation, and cloud infrastructure.
+            Infrastructure Engineering Lead with 11+ years building and leading high-performing teams across multi-cloud environments. Expert in Terraform and Crossplane based infrastructure automation, CI/CD, and creating seamless developer experiences.
           </p>
         </div>
         
@@ -21,7 +21,7 @@ const AboutSection = () => {
                   Current Role
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  As a <strong>Senior Platform Engineer at A.P. Moller - Maersk</strong>, I spearhead the design and deployment of scalable, secure infrastructure on Microsoft Azure, supporting 50+ microservices workloads. I lead a team of five engineers, overseeing sprints, architecture decisions, and mentorship — achieving 95% on-time feature delivery.
+                  As a <strong>Senior Platform Engineer at A.P. Moller - Maersk</strong>, I build and manage a fully-remote, geographically distributed team of 5 infrastructure engineers. I lead multi-cloud infrastructure strategy across AWS and Azure, supporting 50+ microservices workloads aligned with enterprise cloud strategies.
                 </p>
               </CardContent>
             </Card>
@@ -35,19 +35,19 @@ const AboutSection = () => {
                 <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start">
                     <span className="text-emerald-500 mr-3 mt-1">✓</span>
-                    Reduced manual deployment effort by 40% through GitHub Actions and Flux CD
+                    Achieved 95% on-time feature delivery with distributed team
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-emerald-500 mr-3 mt-1">✓</span>
+                    Reduced manual deployment effort by 40% with GitHub Actions and Flux CD
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-emerald-500 mr-3 mt-1">✓</span>
+                    Delivered $500K+ in annual cost savings through AWS rightsizing
                   </li>
                   <li className="flex items-start">
                     <span className="text-emerald-500 mr-3 mt-1">✓</span>
                     Reduced configuration drift by &gt;90% with GitOps implementation
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-emerald-500 mr-3 mt-1">✓</span>
-                    Developed 20+ Terraform modules and Crossplane CRDs
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-emerald-500 mr-3 mt-1">✓</span>
-                    Reduced MTTR by 35% with observability tools deployment
                   </li>
                 </ul>
               </CardContent>
@@ -61,19 +61,23 @@ const AboutSection = () => {
                 <div className="grid grid-cols-1 gap-4">
                   <div className="flex items-center">
                     <Users className="w-6 h-6 mr-3" />
-                    <span>Leadership & Team Development</span>
+                    <span>People Management & Team Leadership</span>
                   </div>
                   <div className="flex items-center">
                     <Cloud className="w-6 h-6 mr-3" />
-                    <span>Cloud Strategy & Multi-Cloud Management</span>
+                    <span>Multi-Cloud Strategy (AWS, Azure, GCP)</span>
                   </div>
                   <div className="flex items-center">
                     <Cog className="w-6 h-6 mr-3" />
-                    <span>DevOps & CI/CD Orchestration</span>
+                    <span>Product Development Lifecycle</span>
                   </div>
                   <div className="flex items-center">
                     <Bot className="w-6 h-6 mr-3" />
                     <span>Infrastructure Automation & GitOps</span>
+                  </div>
+                  <div className="flex items-center">
+                    <DollarSign className="w-6 h-6 mr-3" />
+                    <span>Cost Optimization & Efficiency</span>
                   </div>
                 </div>
               </CardContent>
@@ -95,9 +99,9 @@ const AboutSection = () => {
             
             <Card className="bg-muted/50">
               <CardContent className="p-8">
-                <h3 className="text-xl font-bold mb-4">Industry Experience</h3>
+                <h3 className="text-xl font-bold mb-4">Leadership Philosophy</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Expertise across <strong>Travel, ERP, Cloud, and CRM industries</strong> — delivering thought leadership in DevOps, Monitoring, Automation, and Scripting while contributing to overall IT strategy and cloud infrastructure transformation.
+                  Adept at <strong>coaching engineers</strong>, driving technical excellence, and partnering cross-functionally to align infrastructure with business outcomes. Expert in creating individualized growth plans and fostering team ownership of product roadmaps.
                 </p>
               </CardContent>
             </Card>

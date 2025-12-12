@@ -95,16 +95,26 @@ This is a full-stack web application serving as a professional portfolio for Kis
 
 ## Recent Changes
 
+### December 12, 2025 - Updated Resume Integration (v2)
+- Updated title to "Infrastructure Engineering Lead" emphasizing team leadership
+- Updated phone number to 8763496629
+- Added $500K+ cost optimization achievement prominently
+- Emphasized team management: 5-7 engineers across multiple time zones
+- Added Leadership Highlights section replacing Awards (no awards in new resume)
+- Updated summary to focus on team building and product development lifecycle
+- Added Java Microservices and Spring Boot to skills
+- Enhanced achievements section with Key Business Impact metrics
+- Restructured About section with Leadership Philosophy
+
 ### December 12, 2025 - Complete Resume Data Integration
 - Updated all sections with accurate data from Kishore's resume PDF
 - Added complete work history including Tech Mahindra (June 2014 - December 2016)
 - Updated experience dates: Maersk (January 2024 - Present), Salesforce (October 2021 - December 2024), SAP Labs (April 2018 - October 2021)
 - Added all 18+ professional certifications organized by category
-- Updated location to Jajpur, Odisha, India (from resume)
 - Added accurate key metrics: 50+ microservices, 20+ Terraform modules, 5+ data center builds
 - Integrated profile photo with proper Vite asset handling
 - Enhanced skills section with 8 categories matching resume
-- Updated contact information with correct email, phone, and website links
+- Updated contact information with correct email and phone
 
 ### July 02, 2025 - Portfolio Enhancement
 - Updated experience to reflect 11+ years of DevOps expertise

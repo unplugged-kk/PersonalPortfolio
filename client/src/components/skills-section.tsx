@@ -9,14 +9,14 @@ const SkillsSection = () => {
       icon: Cloud,
       color: "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400",
       badgeColor: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300",
-      skills: ["Microsoft Azure", "Google Cloud Platform", "AWS", "Alibaba Cloud", "SAP Converged Cloud", "OpenStack"]
+      skills: ["AWS", "Microsoft Azure", "Google Cloud Platform", "Alibaba Cloud", "SAP Converged Cloud", "OpenStack"]
     },
     {
       title: "Containerization & Orchestration",
       icon: Box,
       color: "bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400",
       badgeColor: "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300",
-      skills: ["Kubernetes", "AKS", "Docker", "Helm", "Istio"]
+      skills: ["Kubernetes", "AKS", "Docker", "Helm"]
     },
     {
       title: "Infrastructure as Code",
@@ -40,11 +40,11 @@ const SkillsSection = () => {
       skills: ["Prometheus", "Grafana", "Komoplane", "Helm Dashboard", "Capacitor UI", "Nagios"]
     },
     {
-      title: "Programming & Scripting",
+      title: "Programming & Development",
       icon: Terminal,
       color: "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400",
       badgeColor: "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300",
-      skills: ["Go", "Python", "Shell Scripting", "Automation"]
+      skills: ["Go", "Java Microservices", "Spring Boot", "Shell Scripting", "Automation"]
     },
     {
       title: "Linux & Infrastructure",
@@ -54,11 +54,11 @@ const SkillsSection = () => {
       skills: ["Linux/Unix", "DNS", "LDAP", "Apache", "NFS", "Object Storage"]
     },
     {
-      title: "Leadership & Collaboration",
+      title: "Leadership & Management",
       icon: Users,
       color: "bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400",
       badgeColor: "bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300",
-      skills: ["Team Building", "Mentorship", "Agile", "Cross-Functional Collaboration", "Stakeholder Engagement"]
+      skills: ["People Management", "Team Leadership", "Coaching", "Product Development Lifecycle", "Incident Management", "Release Strategies", "Cross-Functional Collaboration", "Agile"]
     }
   ];
 
@@ -68,7 +68,7 @@ const SkillsSection = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-skills-title">Technical Expertise</h2>
           <p className="text-xl text-muted-foreground">
-            Comprehensive technology stack and specialized skills
+            Comprehensive technology stack and leadership skills
           </p>
         </div>
         

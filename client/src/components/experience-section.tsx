@@ -11,17 +11,18 @@ const ExperienceSection = () => {
       location: "Remote",
       icon: Ship,
       iconColor: "bg-primary text-primary-foreground",
-      description: "Spearheading the design and deployment of scalable, secure infrastructure on Microsoft Azure, supporting 50+ microservices workloads and aligning with enterprise cloud strategies.",
+      description: "Built and managed a fully-remote, geographically distributed team of 5 infrastructure engineers across multiple time zones, achieving 95% on-time feature delivery.",
       responsibilities: [
-        "Developed 20+ Terraform modules and Crossplane CRDs, standardizing automation across teams",
+        "Led multi-cloud infrastructure strategy across AWS, Azure supporting 50+ microservices workloads",
+        "Developed 20+ Terraform modules and Crossplane CRDs, improving provisioning efficiency by 40%",
+        "Oversaw hiring, onboarding, sprint planning, architecture decisions, and career development",
+        "Coached engineers on product thinking, software engineering quality, and DevOps best practices",
         "Integrated GitHub Actions and Flux CD pipelines, reducing manual deployment effort by 40%",
-        "Architected custom Kubernetes CRDs and Crossplane compositions for Azure self-service provisioning",
-        "Leveraged AKS, HashiCorp Vault, and Boundary to reduce manual credential handling by 80%",
         "Implemented GitOps with Flux CD, reducing configuration drift by >90%",
-        "Deployed observability tools (Komoplane, Helm Dashboard, Capacitor UI), reducing MTTR by 35%",
-        "Served as Technical Lead for team of five, achieving 95% on-time feature delivery"
+        "Deployed observability tools (Komoplane, Helm Dashboard, Prometheus, Grafana), reducing MTTR by 35%",
+        "Partnered with Product, Security, and Platform teams for 2 successful enterprise-wide rollouts"
       ],
-      technologies: ["Azure", "AKS", "Crossplane", "Flux CD", "Go", "Terraform", "HashiCorp Vault", "HashiCorp Boundary", "GitHub Actions", "Prometheus", "Grafana"]
+      technologies: ["AWS", "Azure", "AKS", "Crossplane", "Terraform", "Flux CD", "GitHub Actions", "HashiCorp Vault", "Kubernetes", "Prometheus", "Grafana"]
     },
     {
       title: "Senior Member (Technical Staff)",
@@ -30,16 +31,16 @@ const ExperienceSection = () => {
       location: "Bangalore",
       icon: Cloud,
       iconColor: "bg-blue-600 text-white",
-      description: "Built CI/CD pipelines for Java microservices and Spring Boot apps with Docker/Kubernetes, reducing deployment time by ~40%.",
+      description: "Managed and coached a team of 3 DevOps and infrastructure engineers, achieving 95% on-time delivery and 25% improvement in team velocity.",
       responsibilities: [
-        "Deployed and optimized Spinnaker pipelines for Kubernetes with >95% pipeline success rate",
-        "Automated development workflows, cutting release cycles by ~30%",
-        "Implemented GitHub Actions, Helm, and Flux CD across 10+ active projects",
-        "Architected Kubernetes clusters supporting multi-team workloads",
-        "Created Grafana monitoring dashboards, reducing MTTR by 20%",
-        "Led and mentored team of 3 DevOps engineers, improving delivery by ~25%"
+        "Led team through full product development lifecycle for Java microservices on AWS and Kubernetes",
+        "Optimized AWS EC2 infrastructure through rightsizing, delivering $500K+ in annual cost savings",
+        "Built CI/CD pipelines with Docker, Kubernetes, GitHub Actions, Helm, Flux CD reducing deployment time by 40%",
+        "Deployed and optimized Spinnaker pipelines with >95% pipeline success rate",
+        "Architected Kubernetes clusters on AWS supporting multi-team workloads",
+        "Created Grafana and Prometheus dashboards, reducing MTTR by 20%"
       ],
-      technologies: ["Kubernetes", "Docker", "Spinnaker", "GitHub Actions", "Helm", "Flux CD", "Grafana"]
+      technologies: ["AWS", "Kubernetes", "Docker", "Spinnaker", "GitHub Actions", "Helm", "Flux CD", "Java", "Spring Boot", "Grafana", "Prometheus"]
     },
     {
       title: "DevOps Engineer",
@@ -48,15 +49,15 @@ const ExperienceSection = () => {
       location: "Bangalore",
       icon: Database,
       iconColor: "bg-yellow-600 text-white",
-      description: "Ensured 99.9% uptime by managing OS patching, upgrades, and critical Linux server issues. Delivered 5+ full-scale Data Centre Builds across SAP Converged Cloud, AliCloud, and GCP.",
+      description: "Managed multi-cloud infrastructure operations across AWS, GCP, Alibaba Cloud, and SAP Converged Cloud, ensuring 99.9% uptime.",
       responsibilities: [
+        "Led 5+ full-scale data center builds across SAP Converged Cloud, AliCloud, AWS, and GCP",
+        "Coached and developed junior engineers on cloud operations, Terraform automation, and incident management",
+        "Built automation pipelines with Chef and Ansible, reducing deployment errors by 40%",
         "Performed SLES migrations (11 → 15), reducing operational risks by 20%",
-        "Managed multi-cloud operations (GCP, Alibaba Cloud, SAP Converged Cloud)",
-        "Oversaw AliCloud services, improving storage efficiency by 25%",
-        "Built automation pipelines with Chef/Ansible, reducing deployment errors by ~40%",
-        "Provisioned dev environments across Azure, GCP, AliCloud, cutting onboarding time by ~50%"
+        "Provisioned dev environments across Azure, GCP, AWS, AliCloud, cutting onboarding time by 50%"
       ],
-      technologies: ["GCP", "Alibaba Cloud", "OpenStack", "Chef", "Ansible", "Linux", "Nagios", "BMC"]
+      technologies: ["AWS", "GCP", "Alibaba Cloud", "SAP Converged Cloud", "OpenStack", "Chef", "Ansible", "Linux", "Nagios", "Terraform"]
     },
     {
       title: "System Engineer",
@@ -68,7 +69,7 @@ const ExperienceSection = () => {
       description: "Automated and optimized UNIX and database scripts/processes, improving operational efficiency and reducing manual interventions by ~25%.",
       responsibilities: [
         "Led client requirement gathering and managed L2/L3 production support",
-        "Administered Linux-based firewalls and intrusion detection systems",
+        "Administered Linux-based firewalls, handling rule-based access and intrusion detection",
         "Configured YUM, FTP, and NFS servers for automated deployments, reducing setup time by ~40%"
       ],
       technologies: ["Linux", "UNIX", "Shell Scripting", "Firewalls", "NFS", "FTP"]
@@ -81,7 +82,7 @@ const ExperienceSection = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-experience-title">Professional Experience</h2>
           <p className="text-xl text-muted-foreground">
-            A journey through leading technology organizations
+            11+ years of progressive leadership across enterprise organizations
           </p>
         </div>
         

@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Mail, Phone, MapPin, Linkedin, Globe, Send } from "lucide-react";
+import { Mail, Phone, Linkedin, Send } from "lucide-react";
 import emailjs from '@emailjs/browser';
 
 const contactFormSchema = z.object({
@@ -117,7 +117,7 @@ const ContactSection = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-contact-title">Get In Touch</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            I'm always interested in discussing new opportunities, innovative projects, or collaboration possibilities in platform engineering and DevOps.
+            I'm always interested in discussing new opportunities, innovative projects, or collaboration possibilities in infrastructure engineering and platform leadership.
           </p>
         </div>
         
@@ -146,19 +146,9 @@ const ContactSection = () => {
                     </div>
                     <div>
                       <p className="font-medium">Phone</p>
-                      <a href="tel:+918699577638" className="text-muted-foreground hover:text-primary transition-colors">
-                        +91-8699577638
+                      <a href="tel:+918763496629" className="text-muted-foreground hover:text-primary transition-colors">
+                        +91-8763496629
                       </a>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center" data-testid="contact-location">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
-                      <MapPin className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-medium">Location</p>
-                      <p className="text-muted-foreground">Jajpur, Odisha, India</p>
                     </div>
                   </div>
                 </div>
@@ -176,13 +166,11 @@ const ContactSection = () => {
                       <Linkedin className="h-5 w-5" />
                     </a>
                     <a
-                      href="https://kishorekumar.cloud"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 bg-emerald-600 text-white rounded-lg flex items-center justify-center hover:bg-emerald-700 transition-colors"
-                      data-testid="link-contact-website"
+                      href="mailto:kishore.kumar.behera@protonmail.com"
+                      className="w-10 h-10 bg-purple-600 text-white rounded-lg flex items-center justify-center hover:bg-purple-700 transition-colors"
+                      data-testid="link-contact-email"
                     >
-                      <Globe className="h-5 w-5" />
+                      <Mail className="h-5 w-5" />
                     </a>
                   </div>
                 </div>

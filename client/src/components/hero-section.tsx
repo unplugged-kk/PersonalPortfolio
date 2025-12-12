@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Mail, Download, MapPin, Linkedin, Globe, User, Cloud } from "lucide-react";
+import { Mail, Linkedin, User, Cloud, Users } from "lucide-react";
 import profilePhoto from "/images/profile-photo.jpg";
 
 const HeroSection = () => {
@@ -11,8 +11,11 @@ const HeroSection = () => {
     }
   };
 
-  const handleDownloadResume = () => {
-    window.open("https://kishorekumar.cloud", "_blank");
+  const scrollToExperience = () => {
+    const element = document.querySelector("#experience");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -29,21 +32,21 @@ const HeroSection = () => {
                 <span className="text-primary">Behera</span>
               </h1>
               <h2 className="text-xl lg:text-2xl text-muted-foreground mb-6" data-testid="text-title">
-                Senior Platform Engineer • DevOps Specialist • Cloud Architect
+                Infrastructure Engineering Lead • Multi-Cloud Expert
               </h2>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed" data-testid="text-summary">
-                Result-driven Engineer and Inspirational Leader with <strong>11+ years of expertise</strong> in designing DevOps platforms, deploying application code, optimizing automation systems, and monitoring cloud infrastructure across Travel, ERP, Cloud, and CRM industries. Currently leading platform engineering at <strong>A.P. Moller - Maersk</strong>.
+                Infrastructure Engineering Lead with <strong>11+ years</strong> building and leading high-performing teams across multi-cloud environments (AWS, Azure, GCP). Proven track record managing teams of 5-7 engineers through full product development lifecycles. Delivered <strong>$500K+ in cost optimization</strong> and built scalable platforms supporting <strong>50+ microservices</strong>.
               </p>
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button onClick={scrollToContact} size="lg" className="group" data-testid="button-contact">
+              <Button onClick={scrollToExperience} size="lg" className="group" data-testid="button-experience">
+                <Users className="mr-2 h-4 w-4" />
+                View Experience
+              </Button>
+              <Button variant="outline" onClick={scrollToContact} size="lg" data-testid="button-contact">
                 <Mail className="mr-2 h-4 w-4" />
                 Get In Touch
-              </Button>
-              <Button variant="outline" onClick={handleDownloadResume} size="lg" data-testid="button-website">
-                <Globe className="mr-2 h-4 w-4" />
-                Visit Website
               </Button>
             </div>
             
@@ -58,18 +61,12 @@ const HeroSection = () => {
                 <Linkedin />
               </a>
               <a
-                href="https://kishorekumar.cloud"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:kishore.kumar.behera@protonmail.com"
                 className="text-muted-foreground hover:text-primary text-2xl transition-colors"
-                data-testid="link-website"
+                data-testid="link-email"
               >
-                <Globe />
+                <Mail />
               </a>
-              <div className="flex items-center text-muted-foreground" data-testid="text-location">
-                <MapPin className="mr-2 h-4 w-4" />
-                Jajpur, Odisha, India
-              </div>
             </div>
           </div>
           
