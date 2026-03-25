@@ -13,3 +13,5 @@
 - `profile-photo.jpg` - Your profile photo (to be added)
 
 The photo will automatically display in the hero section once added.
+
+`profile-photo.jpg` is also referenced as **`og:image`** / Twitter card image in `client/index.html`. If you use a custom domain or Cloudflare Pages URL, update the absolute image URLs in `index.html`, `robots.txt`, and `sitemap.xml` to match your live site.
