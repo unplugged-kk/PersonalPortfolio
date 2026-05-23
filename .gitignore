@@ -8,3 +8,19 @@ vite.config.ts.*
 *.tar.gz
 content/extracted-resume.txt
 content/resume.pdf
+# Added by code-review-graph
+.code-review-graph/
+
+# Local AI/agent tooling
+.claude/
+.cursor/
+.cursorrules
+.graphifyignore
+.kiro/
+.mcp.json
+.opencode.json
+.windsurfrules
+graphify-out/
+AGENTS.md
+CLAUDE.md
+GEMINI.md

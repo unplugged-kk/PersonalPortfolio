@@ -1,52 +1,48 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
-import { getOpenSourceIcon } from "@/data/iconRegistry";
+import { FadeIn, SectionHeading } from "@/components/terminal-ui";
 
 const OpenSourceSection = () => {
   const { openSourceMeta, openSourceCards } = siteContent;
 
   return (
-    <section id="open-source" className="py-20 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <Badge variant="secondary" className="mb-4">
-            {openSourceMeta.badge}
-          </Badge>
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-opensource-title">
-            {openSourceMeta.title}
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{openSourceMeta.subtitle}</p>
-        </div>
+    <section id="open-source" className="py-20 md:py-28">
+      <div className="term-container">
+        <FadeIn>
+          <SectionHeading
+            index="05"
+            title="open source"
+            subtitle={openSourceMeta.subtitle}
+            command="git remote -v"
+          />
+        </FadeIn>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {openSourceCards.map((item) => {
-            const Icon = getOpenSourceIcon(item.iconKey);
-            return (
-              <Card
-                key={item.title}
-                className="flex flex-col bg-muted/30 border-border/80 hover:border-primary/30 transition-colors"
+        <div className="grid md:grid-cols-3 gap-4">
+          {openSourceCards.map((item, i) => (
+            <FadeIn key={item.title} delay={i * 0.05}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="term-panel block h-full group hover:border-accent/60 transition-colors term-focus"
               >
-                <CardHeader>
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-2">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <CardTitle className="text-xl">{item.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-1 flex flex-col">
-                  <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-6">{item.description}</p>
-                  <Button variant="outline" className="w-full gap-2" asChild>
-                    <a href={item.href} target="_blank" rel="noopener noreferrer">
-                      {item.cta}
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-            );
-          })}
+                <p className="text-[0.7rem] text-muted-foreground mb-2 flex items-center gap-1.5">
+                  <ExternalLink className="h-3 w-3" />
+                  {new URL(item.href).hostname.replace(/^www\./, "")}
+                </p>
+                <h3 className="text-base font-semibold mb-2 text-foreground group-hover:text-accent transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  {item.description}
+                </p>
+                <span className="inline-flex items-center gap-1 text-xs text-accent">
+                  {item.cta}
+                  <ArrowUpRight className="h-3 w-3" />
+                </span>
+              </a>
+            </FadeIn>
+          ))}
         </div>
       </div>
     </section>

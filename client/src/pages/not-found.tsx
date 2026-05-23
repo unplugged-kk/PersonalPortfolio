@@ -1,21 +1,29 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { AlertTriangle, ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
+    <main className="min-h-screen flex items-center justify-center px-6">
+      <div className="max-w-md w-full term-panel">
+        <p className="text-xs text-muted-foreground mb-2">
+          <span className="text-accent">$</span> stat $location
+        </p>
+        <div className="flex items-start gap-3 mb-4">
+          <AlertTriangle className="h-5 w-5 text-destructive mt-0.5" />
+          <div>
+            <p className="text-[0.7rem] text-destructive uppercase tracking-wider">
+              error 404
+            </p>
+            <h1 className="text-xl font-bold text-foreground">page not found</h1>
           </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+        <p className="text-sm text-muted-foreground mb-4">
+          That route isn't on the manifest — maybe it was renamed, moved, or never
+          existed.
+        </p>
+        <a href="/" className="term-btn term-btn-primary term-focus">
+          <ArrowLeft className="h-3.5 w-3.5" /> cd ~
+        </a>
+      </div>
+    </main>
   );
 }

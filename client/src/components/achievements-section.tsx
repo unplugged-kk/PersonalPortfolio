@@ -1,105 +1,92 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Award, GraduationCap } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
-import { getCertIcon, getMetricIcon } from "@/data/iconRegistry";
+import { getMetricIcon } from "@/data/iconRegistry";
+import { FadeIn, SectionHeading, TerminalPanel, TerminalTag } from "@/components/terminal-ui";
 
 const AchievementsSection = () => {
-  const {
-    achievementsMeta,
-    impactMetrics,
-    certifications,
-    leadershipHighlights,
-  } = siteContent;
+  const { achievementsMeta, impactMetrics, certifications, leadershipHighlights } = siteContent;
 
   return (
-    <section id="achievements" className="py-20 bg-muted/20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-achievements-title">
-            {achievementsMeta.title}
-          </h2>
-          <p className="text-xl text-muted-foreground">{achievementsMeta.subtitle}</p>
-        </div>
+    <section id="achievements" className="py-20 md:py-28">
+      <div className="term-container">
+        <FadeIn>
+          <SectionHeading
+            index="07"
+            title="achievements"
+            subtitle={achievementsMeta.subtitle}
+            command="top -o impact"
+          />
+        </FadeIn>
 
-        <Card className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground mb-12">
-          <CardContent className="p-8">
-            <h3 className="text-2xl font-bold mb-8 text-center">{achievementsMeta.impactHeading}</h3>
-            <div className="grid md:grid-cols-4 gap-8">
-              {impactMetrics.map((metric) => {
-                const MetricIcon = getMetricIcon(metric.iconKey);
+        {/* impact metrics — htop-style grid */}
+        <FadeIn>
+          <div className="border border-border mb-10">
+            <p className="text-xs text-muted-foreground px-4 py-2 border-b border-border flex items-center justify-between bg-background-alt">
+              <span><span className="text-accent">$</span> {achievementsMeta.impactHeading.toLowerCase()}</span>
+              <span className="text-[0.65rem] tabular-nums">{impactMetrics.length} rows</span>
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-border">
+              {impactMetrics.map((m) => {
+                const Icon = getMetricIcon(m.iconKey);
                 return (
                   <div
-                    key={metric.label}
-                    className="text-center"
-                    data-testid={`stat-${metric.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    key={m.label}
+                    className="p-5 text-left flex flex-col gap-1"
+                    data-testid={`stat-${m.label.toLowerCase().replace(/\s+/g, "-")}`}
                   >
-                    <MetricIcon className="w-8 h-8 mx-auto mb-2 opacity-80" />
-                    <div className="text-4xl font-bold mb-2">{metric.value}</div>
-                    <p className="text-primary-foreground/90 font-semibold">{metric.label}</p>
-                    <p className="text-primary-foreground/70 text-sm">{metric.description}</p>
+                    <Icon className="h-4 w-4 text-muted-foreground mb-1" />
+                    <div className="text-2xl md:text-3xl font-bold text-accent tabular-nums">
+                      {m.value}
+                    </div>
+                    <p className="text-xs font-semibold text-foreground">{m.label}</p>
+                    <p className="text-[0.7rem] text-muted-foreground">{m.description}</p>
                   </div>
                 );
               })}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </FadeIn>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          <Card className="shadow-lg">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-6 text-primary flex items-center">
-                <GraduationCap className="mr-3 h-6 w-6" />
-                {achievementsMeta.certsHeading}
-              </h3>
-              <div className="space-y-4">
-                {certifications.map((certGroup) => {
-                  const CertIcon = getCertIcon(certGroup.iconKey);
-                  return (
-                    <div
-                      key={certGroup.category}
-                      className="space-y-2"
-                      data-testid={`cert-group-${certGroup.category.toLowerCase().replace(/\s+/g, "-")}`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <div
-                          className={`w-8 h-8 ${certGroup.color} rounded-lg flex items-center justify-center text-white`}
-                        >
-                          <CertIcon className="h-4 w-4" />
-                        </div>
-                        <span className="font-semibold text-sm">{certGroup.category}</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1 ml-10">
-                        {certGroup.certs.map((cert) => (
-                          <Badge key={cert} variant="secondary" className="text-xs">
-                            {cert}
-                          </Badge>
-                        ))}
-                      </div>
+        <div className="grid lg:grid-cols-2 gap-6">
+          <FadeIn>
+            <TerminalPanel>
+              <p className="text-xs text-muted-foreground mb-3">
+                <span className="text-accent">$</span> apt list --installed | grep cert
+              </p>
+              <div className="space-y-3">
+                {certifications.map((g) => (
+                  <div key={g.category}>
+                    <p className="text-[0.72rem] text-accent uppercase tracking-wider mb-1.5">
+                      ▸ {g.category}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {g.certs.map((c) => (
+                        <TerminalTag key={c}>{c}</TerminalTag>
+                      ))}
                     </div>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="shadow-lg">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-6 text-primary flex items-center">
-                <Award className="mr-3 h-6 w-6" />
-                {achievementsMeta.leadershipHeading}
-              </h3>
-              <div className="space-y-6">
-                {leadershipHighlights.map((h) => (
-                  <div key={h.title} className={`border-l-4 ${h.borderClass} pl-4`}>
-                    <h4 className="font-semibold text-lg">{h.title}</h4>
-                    <p className="text-muted-foreground">{h.body}</p>
-                    <p className="text-sm text-muted-foreground mt-2">{h.detail}</p>
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </TerminalPanel>
+          </FadeIn>
+
+          <FadeIn delay={0.05}>
+            <TerminalPanel>
+              <p className="text-xs text-muted-foreground mb-3">
+                <span className="text-accent">$</span> cat leadership-highlights.md
+              </p>
+              <ul className="space-y-4">
+                {leadershipHighlights.map((h) => (
+                  <li key={h.title}>
+                    <p className="text-sm font-semibold text-foreground">
+                      <span className="text-accent">›</span> {h.title}
+                    </p>
+                    <p className="text-sm text-foreground/85 mt-0.5">{h.body}</p>
+                    <p className="text-xs text-muted-foreground mt-1 pl-3">{h.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </TerminalPanel>
+          </FadeIn>
         </div>
       </div>
     </section>

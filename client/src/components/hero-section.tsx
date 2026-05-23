@@ -1,109 +1,136 @@
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Mail, Linkedin, User, Cloud, Users, FileDown } from "lucide-react";
+import { ArrowDownToLine, ExternalLink, Linkedin, Mail } from "lucide-react";
 import profilePhoto from "/images/profile-photo.jpg";
 import { siteContent } from "@/data/siteContent";
-import { formatInlineBold } from "@/lib/formatInlineBold";
+import { themeConfig } from "@/config/themeConfig";
+import { TerminalCursor, TerminalTag } from "@/components/terminal-ui";
 
 const HeroSection = () => {
   const { hero, profile, contact } = siteContent;
+  const goTo = (href: string) =>
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-  const scrollToContact = () => {
-    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToExperience = () => {
-    document.querySelector("#experience")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToProjects = () => {
-    document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const sigil = themeConfig.promptSymbol;
 
   return (
-    <section className="pt-20 pb-16 bg-gradient-to-br from-primary/5 to-blue-100/50 dark:from-background dark:to-muted/20">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center justify-between">
-          <div className="lg:w-1/2 mb-10 lg:mb-0 animate-slide-up">
-            <div className="mb-6">
-              <Badge
-                variant="secondary"
-                className="mb-4 bg-primary/10 text-primary hover:bg-primary/20"
-                data-testid="badge-availability"
+    <section id="top" className="relative pt-24 md:pt-32 pb-16 md:pb-24">
+      <div className="term-container">
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16 items-start">
+          <div className="space-y-7 max-w-2xl">
+            {/* prompt */}
+            <p className="term-prompt text-sm md:text-base">
+              <span className="sigil">{sigil}</span>
+              <span className="text-foreground">whoami</span>
+            </p>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+              {hero.namePrimary}{" "}
+              <span className="text-accent">{hero.nameAccent}</span>
+              <TerminalCursor />
+            </h1>
+
+            <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+              <span className="text-accent">→</span> {hero.headline}
+            </p>
+
+            {/* availability + location chips */}
+            <div className="flex flex-wrap items-center gap-2">
+              <TerminalTag accent>● {hero.availabilityBadge.toLowerCase()}</TerminalTag>
+              <TerminalTag>11+ yrs</TerminalTag>
+              <TerminalTag>multi-cloud</TerminalTag>
+              <TerminalTag>remote · ist</TerminalTag>
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => goTo("#experience")}
+                className="term-btn term-btn-primary term-focus"
               >
-                {hero.availabilityBadge}
-              </Badge>
-              <h1 className="text-4xl lg:text-6xl font-bold mb-4 leading-tight" data-testid="text-name">
-                {hero.namePrimary} <span className="text-primary">{hero.nameAccent}</span>
-              </h1>
-              <h2 className="text-xl lg:text-2xl text-muted-foreground mb-6" data-testid="text-title">
-                {hero.headline}
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed" data-testid="text-summary">
-                {formatInlineBold(hero.summary)}
-              </p>
+                <span className="opacity-70">▸</span> ./experience
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo("#projects")}
+                className="term-btn term-focus"
+              >
+                <span className="opacity-70">▸</span> ./case-studies
+              </button>
+              <a
+                href={hero.resumePath}
+                download
+                className="term-btn term-focus"
+                data-testid="link-resume"
+              >
+                <ArrowDownToLine className="h-3.5 w-3.5" /> resume.pdf
+              </a>
+              <button
+                type="button"
+                onClick={() => goTo("#contact")}
+                className="term-btn term-focus"
+              >
+                <Mail className="h-3.5 w-3.5" /> contact
+              </button>
             </div>
 
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
-              <Button onClick={scrollToExperience} size="lg" className="group" data-testid="button-experience">
-                <Users className="mr-2 h-4 w-4" />
-                View Experience
-              </Button>
-              <Button variant="outline" onClick={scrollToProjects} size="lg" data-testid="button-projects">
-                <Cloud className="mr-2 h-4 w-4" />
-                Case Studies
-              </Button>
-              <Button variant="secondary" size="lg" asChild data-testid="button-resume">
-                <a href={hero.resumePath} download>
-                  <FileDown className="mr-2 h-4 w-4" />
-                  Download Resume
-                </a>
-              </Button>
-              <Button variant="outline" onClick={scrollToContact} size="lg" data-testid="button-contact">
-                <Mail className="mr-2 h-4 w-4" />
-                Get In Touch
-              </Button>
-            </div>
-
-            <div className="flex items-center space-x-6 mt-8">
+            {/* social row */}
+            <div className="flex items-center gap-4 pt-2 text-muted-foreground text-sm">
               <a
                 href={contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary text-2xl transition-colors"
-                data-testid="link-linkedin"
+                className="hover:text-accent inline-flex items-center gap-1.5 term-focus"
               >
-                <Linkedin />
+                <Linkedin className="h-4 w-4" /> linkedin
+                <ExternalLink className="h-3 w-3 opacity-60" />
+              </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent inline-flex items-center gap-1.5 term-focus"
+              >
+                <span className="font-mono">{"</>"}</span> github
+                <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
               <a
                 href={`mailto:${contact.email}`}
-                className="text-muted-foreground hover:text-primary text-2xl transition-colors"
-                data-testid="link-email"
+                className="hover:text-accent inline-flex items-center gap-1.5 term-focus"
               >
-                <Mail />
+                <Mail className="h-4 w-4" /> {contact.emailDisplay}
               </a>
             </div>
           </div>
 
-          <div className="lg:w-1/2 flex justify-center lg:justify-end animate-fade-in">
-            <div className="relative">
-              <div className="w-80 h-80 bg-gradient-to-br from-primary/80 to-primary rounded-full flex items-center justify-center text-white text-6xl shadow-2xl overflow-hidden">
-                <img
-                  src={profilePhoto}
-                  alt={profile.imageAlt}
-                  className="w-full h-full object-cover"
-                  data-testid="img-profile"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.style.display = "none";
-                    target.nextElementSibling?.classList.remove("hidden");
-                  }}
-                />
-                <User className="hidden" />
-              </div>
-              <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center text-white text-2xl animate-bounce-slow">
-                <Cloud />
-              </div>
+          {/* right column: portrait + cat about.md panel */}
+          <div className="space-y-6 lg:pt-4">
+            <div className="relative inline-block">
+              <div className="absolute -inset-2 border border-accent/40 -z-10" aria-hidden />
+              <img
+                src={profilePhoto}
+                alt={profile.imageAlt}
+                width={320}
+                height={320}
+                loading="eager"
+                decoding="async"
+                className="w-56 sm:w-64 md:w-72 aspect-square object-cover grayscale contrast-110"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.visibility = "hidden";
+                }}
+                data-testid="img-profile"
+              />
+              <span className="absolute -bottom-3 left-2 px-2 py-0.5 text-[0.65rem] text-accent border border-accent bg-background">
+                profile-photo.jpg
+              </span>
+            </div>
+
+            <div className="term-panel max-w-md text-sm leading-relaxed">
+              <p className="text-muted-foreground mb-2 text-xs">
+                <span className="text-accent">{sigil}</span> cat hero.md
+              </p>
+              <p className="text-foreground/95">
+                {hero.summary.replace(/\*\*(.+?)\*\*/g, "$1")}
+              </p>
             </div>
           </div>
         </div>

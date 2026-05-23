@@ -1,82 +1,78 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Calendar } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
-import { getExperienceIcon } from "@/data/iconRegistry";
+import { FadeIn, SectionHeading, TerminalTag } from "@/components/terminal-ui";
 
 const ExperienceSection = () => {
   const { experienceMeta, experience } = siteContent;
 
   return (
-    <section id="experience" className="py-20 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-experience-title">
-            {experienceMeta.title}
-          </h2>
-          <p className="text-xl text-muted-foreground">{experienceMeta.subtitle}</p>
-        </div>
+    <section id="experience" className="py-20 md:py-28">
+      <div className="term-container">
+        <FadeIn>
+          <SectionHeading
+            index="03"
+            title="experience"
+            subtitle={experienceMeta.subtitle}
+            command="ls -lth ./experience"
+          />
+        </FadeIn>
 
-        <div className="max-w-4xl mx-auto">
-          {experience.map((exp, index) => {
-            const Icon = getExperienceIcon(exp.iconKey);
-            return (
-              <div key={`${exp.company}-${exp.title}`} className="relative mb-12" data-testid={`card-experience-${index}`}>
-                {index < experience.length - 1 && (
-                  <div className="absolute left-8 top-16 bottom-0 w-0.5 bg-border"></div>
-                )}
-                <div className="flex items-start">
-                  <div
-                    className={`w-16 h-16 ${exp.iconColor} rounded-full flex items-center justify-center mr-8 relative z-10`}
-                  >
-                    <Icon className="h-8 w-8" />
+        <ol className="relative border-l border-border/80 ml-2 md:ml-4 space-y-10">
+          {experience.map((exp, i) => (
+            <FadeIn key={`${exp.company}-${exp.title}`} delay={i * 0.04}>
+              <li className="pl-6 md:pl-10 relative">
+                {/* node marker */}
+                <span
+                  className="absolute -left-[7px] top-1 w-3 h-3 border border-accent bg-background"
+                  aria-hidden
+                />
+                <span
+                  className="absolute -left-[2px] top-[10px] w-[6px] h-[2px] bg-border"
+                  aria-hidden
+                />
+
+                <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-2">
+                  <div>
+                    <h3 className="text-base md:text-lg font-semibold text-foreground">
+                      <span className="text-accent">{exp.title}</span>
+                      <span className="text-muted-foreground"> @ </span>
+                      {exp.company}
+                    </h3>
+                    <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-3">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="h-3 w-3" /> {exp.duration}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3 w-3" /> {exp.location}
+                      </span>
+                    </p>
                   </div>
-                  <Card className="flex-1 bg-muted/50">
-                    <CardContent className="p-8">
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                        <div>
-                          <h3 className="text-2xl font-bold text-primary">{exp.title}</h3>
-                          <p className="text-lg font-semibold text-foreground">{exp.company}</p>
-                          <p className="text-sm text-muted-foreground">{exp.location}</p>
-                        </div>
-                        <div className="flex items-center text-muted-foreground mt-2 md:mt-0">
-                          <Calendar className="mr-2 h-4 w-4" />
-                          {exp.duration}
-                        </div>
-                      </div>
-
-                      <p className="text-muted-foreground mb-6">{exp.description}</p>
-
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div>
-                          <h4 className="font-semibold mb-3 text-primary">Key Achievements:</h4>
-                          <ul className="space-y-2 text-sm text-muted-foreground">
-                            {exp.responsibilities.map((resp) => (
-                              <li key={resp} className="flex items-start">
-                                <span className="text-emerald-500 mr-2 mt-1">✓</span>
-                                {resp}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-3 text-primary">Technologies:</h4>
-                          <div className="flex flex-wrap gap-1">
-                            {exp.technologies.map((tech) => (
-                              <Badge key={tech} variant="secondary" className="text-xs">
-                                {tech}
-                              </Badge>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+
+                <p className="text-sm md:text-[0.95rem] text-foreground/80 leading-relaxed mb-3 max-w-3xl">
+                  {exp.description}
+                </p>
+
+                <ul className="space-y-1.5 text-sm text-foreground/85 mb-4">
+                  {exp.responsibilities.map((r, idx) => (
+                    <li key={r} className="flex gap-2">
+                      <span className="text-muted-foreground select-none shrink-0">
+                        {idx === exp.responsibilities.length - 1 ? "└─" : "├─"}
+                      </span>
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {exp.technologies.map((tech) => (
+                    <TerminalTag key={tech}>{tech}</TerminalTag>
+                  ))}
+                </div>
+              </li>
+            </FadeIn>
+          ))}
+        </ol>
       </div>
     </section>
   );
